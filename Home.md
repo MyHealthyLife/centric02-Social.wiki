@@ -71,21 +71,52 @@ Returns the rank of the user by building a ranking with the closest positions of
 
 ***
 
-- POST /sentence/{username1}/{username2}/{sentence}:
-Creates a sentence to send to a specific user
+
+### SentenceHandler (/sentence path)
+
+- POST /sentence/{username1}/{username2}/{sentenceId}:
+Dedicates a sentence to send to a specific user. The sentences that can be sent are the ones that are already present in the service 02 database. The dedicated sentence will be memorized in the database of centric 02 service.
 
 *Input parameters*:
-- **username1**:
-- **username2**:
-- **sentence**:
+- **username1**: The user that wants to dedicate the sentence to another user
+- **username2**: The destination user to which the sentence will be sent
+- **sentenceId**: The identifier of the existing sentence that will be sent
+
+***
+
+- POST /sentence/{username1}/{username2}/{type}/{motive}:
+Dedicates a sentence to send to a specific user. The sentences that can be sent are the ones that are already present in the service 02 database. The chosen sentence is selected by the system by using TYPE and MOTIVE parameters provided by the caller. To choose a sentence the system performs a call to service02 which randomly selects a sentence with that particular type and motive (trend). The dedicated sentence will be memorized in the database of centric 02 service.
+
+*Input parameters*:
+- **username1**: The user that wants to dedicate the sentence to another user
+- **username2**: The destination user to which the sentence will be sent
+- **type**: The type of sentence the user wants to retrieve (the type can be refered to an existing measure type, e.g. 'weight', 'steps')
+- **motive**: The trend of a sentence. This accepts two values ('gain', or 'loss') which describe the trend of that particular measure type of that user.
+
+***
+
+- GET /sentence/{sentenceId}:
+Retrieves a specific sentence (specified by sentenceId parameter, which represents the identifier of a sentence) with a particular id from service02 database.
+
+*Input parameters*:
+- **username**: The user that wants to retrieve a particular sentence from service02
+- **sentenceId**: The identifier of the sentence the user wants to retrieve
 
 ***
 
 - GET /sentence/{username}:
-Creates a sentence to send to a specific user
+Gets all the dedicated sentences for a specific user. This means that all the sentences the other users dedicated to this user will be returned as a result.
 
 *Input parameters*:
-- **username**:
+- **username**: The user that wants to retrieve all the dedicated sentences the other users sent to him
+
+***
+
+- POST /sentence/:
+Creates a sentence that will be memorized in the database of service02. This sentence can be then used by the system by dedicating it to a user.
+
+*Input parameters*:
+No input parameters are required
 
 ***
 
