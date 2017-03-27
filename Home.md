@@ -43,7 +43,7 @@ No input parameter is required.
 
 ***
 
-- GET /foodTypes:
+- GET /food/foodTypes:
 Returns all the food types present in the database of service 02. The list is composed of unique type names.
 
 *Input parameters*:
@@ -51,7 +51,7 @@ No input parameter is required.
 
 ***
 
-- POST /:
+- POST /food/:
 Provides the possibility to create a food. The created entity will be memorized in the service 04 personal database and can be used in future also to compose new recipes.
 
 *Input parameters*:
