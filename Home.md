@@ -62,20 +62,12 @@ Provides the possibility to create a food. The created entity will be memorized 
 
 ### RankingHandler (/ranking path)
 
-- GET /ranking/{username}:
-Returns the rank of the user considering the whole user DB
+- GET /ranking/{username}?bot:
+Returns the rank of the user by building a ranking with the closest positions of the current user. It actually provides two types of ranking. The first is provided when 'bot' query parameter is equal to TRUE: in this case provides just a lightweight text message which can be easily read by the bot application. The second is provided when the 'bot' query parameter is equal to FALSE: in this case it provides an entire object which is composed with all the details of the people which are close to the current user in the final ranking. In both cases the ranking is constructed by considering the goals and the measures of each single user. The closer a measure to a goal, the higher will be points value.
 
 *Input parameters*:
-- **username**:
-
-***
-
-- GET /ranking/{username}/{goal}:
-Returns the rank of the user considering the whole user DB
-
-*Input parameters*:
-- **username**:
-- **goal**:
+- **username**: The username of the user that wants to retrieve the grade. The ranking will be built around this user.
+- **bot**: A boolean parameter that specifies if the caller wants the textual ranking (bot readable) or the complete ranking with lots of details regarding each single user.
 
 ***
 
