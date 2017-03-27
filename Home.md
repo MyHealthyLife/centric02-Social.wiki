@@ -23,14 +23,44 @@ Returns all the goals present in the database.
 
 ***
 
+
+### FoodHandler (/food path)
+
 - GET /food/{type}?maxCal:
-Returns all the foods of that type with max calories
+Returns all the foods of that type with that respect the maximum amount of calories provided by the caller
 
 *Input parameters*:
-- **type**:
-- **maxCal** (optional):
+- **type**: The type of the food that needs to be retrieved
+- **maxCal** (optional): The maximum amount of calories the foods need to have in order to be in the result set. If this parameter is not provided by the caller the food calories will be ignored.
 
 ***
+
+- GET /food/all:
+Returns all the foods present in the database of service 02.
+
+*Input parameters*:
+No input parameter is required.
+
+***
+
+- GET /foodTypes:
+Returns all the food types present in the database of service 02. The list is composed of unique type names.
+
+*Input parameters*:
+No input parameter is required.
+
+***
+
+- POST /:
+Provides the possibility to create a food. The created entity will be memorized in the service 04 personal database and can be used in future also to compose new recipes.
+
+*Input parameters*:
+- Food: A food object that the caller wants to save.
+
+***
+
+
+### RankingHandler (/ranking path)
 
 - GET /ranking/{username}:
 Returns the rank of the user considering the whole user DB
