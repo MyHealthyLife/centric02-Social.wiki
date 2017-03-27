@@ -8,7 +8,7 @@ The main path that forms all the requests described in this document refer at th
 
 ## API documentation:
 
-###GOALS PATH
+### GOALS PATH
 
 - GET /goal?sex&ageTo&ageFrom:
 Returns all the goals present in the database.
