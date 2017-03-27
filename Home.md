@@ -120,36 +120,61 @@ No input parameters are required
 
 ***
 
+
+### RecipesHandler (/recipe path)
+
+- GET /recipe?maxCal:
+Retrieves all the recipes in the database of service04 that have a maximum amount of calories specified by the user in the input parameters
+
+*Input parameters*:
+- **maxCal**: The maximum amount of calories a recipe needs to have
+
+***
+
+- GET /recipe/id/{recipeId}:
+Retrieves a recipe memorized in this service. The retrieved recipe is the one identified by 'recipeId' parameter
+
+*Input parameters*:
+- **recipeId**: The identifier of the recipe the user wants to retrieve
+
+***
+
+- GET /recipe/name/{recipeName}:
+Retrieves a recipe memorized in this service. It performs a search in the local database in order to retrieve all the recipes with a similar name.
+
+*Input parameters*:
+- **recipeName**: The name of the recipe the user wants to search for
+
+***
+
 - POST /recipe:
-Creates a recipe and saves it in the database
+Saves a recipe the user placed in the body of the request. The recipe will be saved in the local database. Once the recipe is saved it will be also returned to the caller.
 
 *Input parameters*:
-- **recipeName**:
+- **Recipe object**: The recipe object the user wants to save
 
 ***
 
-- PUT /recipe/{recipeId}:
-Updates a recipe already present in the database
+- PUT /recipe:
+Updates an existing recipe already present in the database. The recipe with the updated values is provided by the user and needs to be placed in the body of the request. The recipe will be updated in the local database. Once the recipe is saved it will be also returned to the caller.
 
 *Input parameters*:
-- **recipeId**:
+- **Recipe object**: The recipe object the user wants to update (containing the updated parameters)
 
 ***
 
-- GET /recipe/{recipeId}?maxCal:
-Gets a specific recipe already present in the database
+- DELETE /recipe/{recipeId}:
+Delete an existing recipe already present in the database. The user needs to specify the identifier of the recipe in the path parameters. Once the recipe is saved it will be also returned to the caller.
 
 *Input parameters*:
-- **recipeId**:
-- **maxCal**:
+- **recipeId**: The identifier of the recipe the user wants to delete
 
 ***
 
-
-- POST /goals:
-Adds a specific goal in the database
+- GET /recipe/suggested/{username}:
+Gets suggested recipes for the user. The suggested recipes are retrieved by analysing the measures of the user. If the user, for instance, needs to loose weight the system will set a maximum amount of calories for a recipe and will perform a search using that parameter to filter the results.
 
 *Input parameters*:
-- **goal**:
+- **username**: The username of the user that wants the suggested recipes.
 
 ***
