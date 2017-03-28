@@ -15,11 +15,37 @@ The requests provided by the centric 2 service are divided in the following main
 
 ### GoalHandler (/goals path)
 
-- GET /goal?sex&ageTo&ageFrom:
-Returns all the goals present in the database.
+- GET /goals?sex&ageFrom&ageTo:
+Returns the goals for each measure type for the age range (and sex) requested by the caller. In fact, all the query parameters are required in order to filter the search.
 
 *Input parameters*:
-- **username**:
+- **sex**: The sex used to perform the search. It can be either 'M' or 'F'.
+- **ageFrom**: The lower limit of the age from which the range starts. The service expects an Integer value.
+- **ageTo**: The upper limit of the age on which the range ends. The service expects an Integer value.
+
+***
+
+- GET /goals/ageranges:
+Returns all the available age ranges memorized in service03. The ranges are returned as a list.
+
+*Input parameters*:
+No input parameter is required.
+
+***
+
+- POST /goals:
+Creates a new goal. The new goal will be provided by the caller and will be memorized in service03 database. It will eventually return the same object if the creation succeeded.
+
+*Input parameters*:
+- **Parameter object**: The Parameter object contains the goal that needs to be saved. For more details about this object check service03
+
+***
+
+- PUT /goals:
+Edits and updates an existing goal in the database. The goal already exists and the updated version will be provided by the caller. The changes will be memorized in service03 database. It will eventually return the same object if the update succeeded.
+
+*Input parameters*:
+- **Parameter object**: The Parameter object contains the goal that needs to be updated. For more details about this object check service03
 
 ***
 
