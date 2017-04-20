@@ -38,7 +38,7 @@ No input parameter is required.
 - POST /goals:
 Creates a new goal. The new goal will be provided by the caller and will be memorized in service03 database. It will eventually return the same object if the creation succeeded.
 
-*Input parameters*:
+*Body of the request*:
 - **Parameter object**: The [Parameter](#parameter "") object contains the goal that needs to be saved. For more details about this object check service03
 
 ***
@@ -46,7 +46,7 @@ Creates a new goal. The new goal will be provided by the caller and will be memo
 - PUT /goals:
 Edits and updates an existing goal in the database. The goal already exists and the updated version will be provided by the caller. The changes will be memorized in service03 database. It will eventually return the same object if the update succeeded.
 
-*Input parameters*:
+*Body of the request*:
 - **Parameter object**: The [Parameter](#parameter "") object contains the goal that needs to be updated. For more details about this object check service03
 
 ***
@@ -57,14 +57,20 @@ Edits and updates an existing goal in the database. The goal already exists and 
 - GET /food/{type}?maxCal:
 Returns all the foods of that type with that respect the maximum amount of calories provided by the caller
 
-*Input parameters*:
+This call return a [FoodList](#food_list "") object which contains a list of [Food](#food "") objects.
+
+*Path parameters*:
 - **type**: The type of the food that needs to be retrieved
+
+*Query parameters*:
 - **maxCal** (optional): The maximum amount of calories the foods need to have in order to be in the result set. If this parameter is not provided by the caller the food calories will be ignored.
 
 ***
 
 - GET /food/all:
 Returns all the foods present in the database of service 02.
+
+This call return a [FoodList](#food_list "") object which contains a list of [Food](#food "") objects.
 
 *Input parameters*:
 No input parameter is required.
@@ -73,6 +79,8 @@ No input parameter is required.
 
 - GET /food/foodTypes:
 Returns all the food types present in the database of service 02. The list is composed of unique type names.
+
+This method return a [FoodTypes](#foodtypes "") object which contains a list of [FoodType](#foodtype "").
 
 *Input parameters*:
 No input parameter is required.
@@ -83,7 +91,7 @@ No input parameter is required.
 Provides the possibility to create a food. The created entity will be memorized in the service 04 personal database and can be used in future also to compose new recipes.
 
 *Input parameters*:
-- Food: A food object that the caller wants to save.
+- Food: A [Food](#food "") object that the caller wants to save.
 
 ***
 
@@ -348,6 +356,129 @@ The *AgeRange* object is defined by the following XML schema:
     </xs:sequence>
   </xs:complexType>
 
+</xs:schema>
+
+```
+***
+
+- <a name="food_list"></a>**FoodList**
+
+This object contains a list of [Food](#food "") objects and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.nutritionservice.myhealthylife/">
+  <xs:element name="food" type="tns:food"/>
+  <xs:element name="foodType" type="tns:foodType"/>
+  <xs:element name="foods" type="tns:foodList"/>
+  <xs:complexType name="food">
+    <xs:sequence>
+      <xs:element name="idFood" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="calories" type="xs:int" minOccurs="0"/>
+      <xs:element name="foodType" type="tns:foodType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodList">
+    <xs:sequence>
+      <xs:element name="food" type="tns:food" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
+```
+
+***
+
+- <a name="food"></a>**Food**
+
+This object represent a single food and contains:
+
+- the id (identifier) of the food;
+- the name of the food;
+- the calories related to that sentence;
+- the [FoodType](#foodtype "") reference for the type related to the food;
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.nutritionservice.myhealthylife/">
+  <xs:element name="food" type="tns:food"/>
+  <xs:element name="foodType" type="tns:foodType"/>
+  <xs:element name="foods" type="tns:foodList"/>
+  <xs:complexType name="food">
+    <xs:sequence>
+      <xs:element name="idFood" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="calories" type="xs:int" minOccurs="0"/>
+      <xs:element name="foodType" type="tns:foodType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodList">
+    <xs:sequence>
+      <xs:element name="food" type="tns:food" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
+```
+***
+
+-<a name="foodtype"></a> **FoodType**
+
+This object represents the type related to a food and contains:
+
+- the id (identifier) of the type;
+- the category of the type;
+
+The *FoodType* is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.nutritionservice.myhealthylife/">
+  <xs:element name="foodType" type="tns:foodType"/>
+
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+</xs:schema>
+
+```
+
+***
+
+- <a name="foodtypes"></a> **FoodTypes**
+
+This object contains a list of [FoodType](#foodtype "") objects and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.nutritionservice.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.nutritionservice.myhealthylife/">
+  <xs:element name="foodTypes" type="tns:foodTypeList"/>
+  <xs:complexType name="foodTypeList">
+    <xs:sequence>
+      <xs:element name="foodType" type="tns:foodType" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
 </xs:schema>
 
 ```
