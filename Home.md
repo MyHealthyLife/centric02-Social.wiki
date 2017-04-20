@@ -1,4 +1,4 @@
-# Process Centric Service 2 (social):
+﻿# Process Centric Service 2 (social):
 
 This is the second centric service for MyHealthyLife application. As for the centric 1 this service has to integrate all the data coming from the 4 primitive services. It performs requests for retrieving goals, the ranking of a user, the recipes and foods inserted by the community and provides the possibility to dedicate an existing sentence (from service02) to a specific user. These are all functions that provide a 'social' interface for the end user. It runs as a RESTful service and as so it uses GET, POST, PUT, DELETE methods following the REST directives.
 
@@ -18,7 +18,9 @@ The requests provided by the centric 2 service are divided in the following main
 - GET /goals?sex&ageFrom&ageTo:
 Returns the goals for each measure type for the age range (and sex) requested by the caller. In fact, all the query parameters are required in order to filter the search.
 
-*Input parameters*:
+This method return a [GoalList](#goal_list "") object which contains a list of [Parameter](#parameter "") objects.
+
+*Query parameters*:
 - **sex**: The sex used to perform the search. It can be either 'M' or 'F'.
 - **ageFrom**: The lower limit of the age from which the range starts. The service expects an Integer value.
 - **ageTo**: The upper limit of the age on which the range ends. The service expects an Integer value.
@@ -26,7 +28,7 @@ Returns the goals for each measure type for the age range (and sex) requested by
 ***
 
 - GET /goals/ageranges:
-Returns all the available age ranges memorized in service03. The ranges are returned as a list.
+Returns all the available age ranges memorized in service03. The ranges are returned as [AgeRangeList](#agerange_list "") object which contains a list of [AgeRange](#agerange "") objects.
 
 *Input parameters*:
 No input parameter is required.
@@ -37,7 +39,7 @@ No input parameter is required.
 Creates a new goal. The new goal will be provided by the caller and will be memorized in service03 database. It will eventually return the same object if the creation succeeded.
 
 *Input parameters*:
-- **Parameter object**: The Parameter object contains the goal that needs to be saved. For more details about this object check service03
+- **Parameter object**: The [Parameter](#parameter "") object contains the goal that needs to be saved. For more details about this object check service03
 
 ***
 
@@ -45,7 +47,7 @@ Creates a new goal. The new goal will be provided by the caller and will be memo
 Edits and updates an existing goal in the database. The goal already exists and the updated version will be provided by the caller. The changes will be memorized in service03 database. It will eventually return the same object if the update succeeded.
 
 *Input parameters*:
-- **Parameter object**: The Parameter object contains the goal that needs to be updated. For more details about this object check service03
+- **Parameter object**: The [Parameter](#parameter "") object contains the goal that needs to be updated. For more details about this object check service03
 
 ***
 
@@ -204,3 +206,148 @@ Gets suggested recipes for the user. The suggested recipes are retrieved by anal
 - **username**: The username of the user that wants the suggested recipes.
 
 ***
+
+
+# Objects description
+
+- <a name="goal_list"></a> **GoalList**
+
+This object contains a list of [Parameter](#paramater "") object and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
+
+  <xs:element name="goal_element" type="goalList"/>
+
+  <xs:complexType name="goalList">
+    <xs:sequence>
+      <xs:element name="goals" type="parameter" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="parameter" type="parameter"/>
+  <xs:complexType name="parameter">
+    <xs:sequence>
+      <xs:element name="ageRange" type="ageRange" minOccurs="0"/>
+      <xs:element name="idParameter" type="xs:long"/>
+      <xs:element name="parameterName" type="xs:string" minOccurs="0"/>
+      <xs:element name="sex" type="xs:string" minOccurs="0"/>
+      <xs:element name="value" type="xs:double" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ageRange">
+    <xs:sequence>
+      <xs:element name="fromAge" type="xs:int" minOccurs="0"/>
+      <xs:element name="idRange" type="xs:long"/>
+      <xs:element name="toAge" type="xs:int" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ageRangeList">
+    <xs:sequence>
+      <xs:element name="ageRanges" type="ageRange" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
+***
+
+- <a name="parameter"></a>**Parameter**
+
+This object represent an optimal parameter and contains:
+
+- the id of the parameter;
+- the name of the parameter;
+- the optimal value for that parameter;
+- the sex of person which the parameter refers;
+- the [AgeRange](#agerange "") of the parameter.
+
+The *Parameters* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.optimalparamters.myhealtylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.optimalparamters.myhealtylife/">
+
+  <xs:element name="parameter" type="tns:parameter"/>
+  <xs:complexType name="parameter">
+    <xs:sequence>
+      <xs:element name="ageRange" type="tns:ageRange" minOccurs="0"/>
+      <xs:element name="idParameter" type="xs:long"/>
+      <xs:element name="parameterName" type="xs:string" minOccurs="0"/>
+      <xs:element name="sex" type="xs:string" minOccurs="0"/>
+      <xs:element name="value" type="xs:double" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ageRange">
+    <xs:sequence>
+      <xs:element name="fromAge" type="xs:int" minOccurs="0"/>
+      <xs:element name="idRange" type="xs:long"/>
+      <xs:element name="toAge" type="xs:int" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+</xs:schema>
+
+```
+
+***
+
+- <a name="agerange_list"></a>**AgeRangeList**
+
+This object contains a list of [AgeRange](#agerange "") objects ad it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.optimalparamters.myhealtylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.optimalparamters.myhealtylife/">
+  <xs:element name="AgeRangeList" type="tns:ageRangeList"/>
+  
+  <xs:complexType name="parameter">
+    <xs:sequence>
+      <xs:element name="ageRange" type="tns:ageRange" minOccurs="0"/>
+      <xs:element name="idParameter" type="xs:long"/>
+      <xs:element name="parameterName" type="xs:string" minOccurs="0"/>
+      <xs:element name="sex" type="xs:string" minOccurs="0"/>
+      <xs:element name="value" type="xs:double" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ageRange">
+    <xs:sequence>
+      <xs:element name="fromAge" type="xs:int" minOccurs="0"/>
+      <xs:element name="idRange" type="xs:long"/>
+      <xs:element name="toAge" type="xs:int" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ageRangeList">
+    <xs:sequence>
+      <xs:element name="ageRanges" type="tns:ageRange" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+
+```
+
+***
+
+- <a name="agerange"></a>**AgeRange**
+
+
+This object contain two integer one which indicates the age which the range start for and the age which the rage reach.
+
+The *AgeRange* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.optimalparamters.myhealtylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.optimalparamters.myhealtylife/">
+
+  <xs:element name="ageRange" type="tns:ageRange"/>
+
+  <xs:complexType name="ageRange">
+    <xs:sequence>
+      <xs:element name="fromAge" type="xs:int" minOccurs="0"/>
+      <xs:element name="idRange" type="xs:long"/>
+      <xs:element name="toAge" type="xs:int" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
