@@ -127,7 +127,7 @@ This method return a [Rank](#rank "") object.
 - POST /sentence/{username1}/{username2}/{sentenceId}:
 Dedicates a sentence to send to a specific user. The sentences that can be sent are the ones that are already present in the service 02 database. The dedicated sentence will be memorized in the database of centric 02 service.
 
-*Input parameters*:
+*Path parameters*:
 - **username1**: The user that wants to dedicate the sentence to another user
 - **username2**: The destination user to which the sentence will be sent
 - **sentenceId**: The identifier of the existing sentence that will be sent
@@ -137,7 +137,7 @@ Dedicates a sentence to send to a specific user. The sentences that can be sent 
 - POST /sentence/{username1}/{username2}/{type}/{motive}:
 Dedicates a sentence to send to a specific user. The sentences that can be sent are the ones that are already present in the service 02 database. The chosen sentence is selected by the system by using TYPE and MOTIVE parameters provided by the caller. To choose a sentence the system performs a call to service02 which randomly selects a sentence with that particular type and motive (trend). The dedicated sentence will be memorized in the database of centric 02 service.
 
-*Input parameters*:
+*Path parameters*:
 - **username1**: The user that wants to dedicate the sentence to another user
 - **username2**: The destination user to which the sentence will be sent
 - **type**: The type of sentence the user wants to retrieve (the type can be refered to an existing measure type, e.g. 'weight', 'steps')
@@ -145,10 +145,12 @@ Dedicates a sentence to send to a specific user. The sentences that can be sent 
 
 ***
 
-- GET /sentence/{sentenceId}:
+- GET /sentence/{username}/{sentenceId}:
 Retrieves a specific sentence (specified by sentenceId parameter, which represents the identifier of a sentence) with a particular id from service02 database.
 
-*Input parameters*:
+It returns a [Sentence](#sentence "") object.
+
+*Path parameters*:
 - **username**: The user that wants to retrieve a particular sentence from service02
 - **sentenceId**: The identifier of the sentence the user wants to retrieve
 
@@ -156,6 +158,8 @@ Retrieves a specific sentence (specified by sentenceId parameter, which represen
 
 - GET /sentence/{username}:
 Gets all the dedicated sentences for a specific user. This means that all the sentences the other users dedicated to this user will be returned as a result.
+
+It returns a [DedicatedSentence](#dedicated_sentence "") object.
 
 *Input parameters*:
 - **username**: The user that wants to retrieve all the dedicated sentences the other users sent to him
@@ -165,8 +169,8 @@ Gets all the dedicated sentences for a specific user. This means that all the se
 - POST /sentence/:
 Creates a sentence that will be memorized in the database of service02. This sentence can be then used by the system by dedicating it to a user.
 
-*Input parameters*:
-No input parameters are required
+*Body of the request*:
+- a [Sentence](#sentence "") which will be saved.
 
 ***
 
@@ -653,6 +657,66 @@ The *Recipe* object is defined by the following XML schema:
     </xs:sequence>
   </xs:complexType>
 
+</xs:schema>
+
+```
+***
+
+- <a name="dedicated_sentence"></a> **DedicatedSentence**
+
+TODO
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
+
+  <xs:element name="dedicatedSentence" type="dedicatedSentence"/>
+
+  <xs:complexType name="dedicatedSentence">
+    <xs:sequence>
+      <xs:element name="idDedicatedSentence" type="xs:long"/>
+      <xs:element name="idUserOne" type="xs:long" minOccurs="0"/>
+      <xs:element name="idUserTwo" type="xs:long" minOccurs="0"/>
+      <xs:element name="usernameOne" type="xs:string" minOccurs="0"/>
+      <xs:element name="usernameTwo" type="xs:string" minOccurs="0"/>
+      <xs:element name="idSentence" type="xs:long" minOccurs="0"/>
+      <xs:element name="sentenceText" type="xs:string" minOccurs="0"/>
+      <xs:element name="insertionTime" type="xs:dateTime" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
+***
+
+- <a name="sentence"></a> **Sentence**
+
+TODO
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.sentencegenerator.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.sentencegenerator.myhealthylife/">
+  <xs:element name="sentence" type="tns:sentence"/>
+  <xs:element name="sentenceType" type="tns:sentenceType"/>
+  <xs:complexType name="sentence">
+    <xs:sequence>
+      <xs:element name="idSentence" type="xs:long" minOccurs="0"/>
+      <xs:element name="text" type="xs:string" minOccurs="0"/>
+      <xs:element name="url" type="xs:string" minOccurs="0"/>
+      <xs:element name="sentenceType" type="tns:sentenceType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="sentenceType">
+    <xs:sequence>
+      <xs:element name="idSentenceType" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="motive" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="privateType" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
 </xs:schema>
 
 ```
