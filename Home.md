@@ -99,13 +99,25 @@ Provides the possibility to create a food. The created entity will be memorized 
 ### RankingHandler (/ranking path)
 
 - GET /ranking/{username}?bot:
-Returns the rank of the user by building a ranking with the closest positions of the current user. It actually provides two types of ranking. The first is provided when 'bot' query parameter is equal to TRUE: in this case provides just a lightweight text message which can be easily read by the bot application. The second is provided when the 'bot' query parameter is equal to FALSE: in this case it provides an entire object which is composed with all the details of the people which are close to the current user in the final ranking. In both cases the ranking is constructed by considering the goals and the measures of each single user. The closer a measure to a goal, the higher will be points value.
+Returns the rank of the user by building a ranking with the closest positions of the current user. It provides an object which is composed with all the details of the people which are close to the current user in the final ranking. In both cases the ranking is constructed by considering the goals and the measures of each single user. The closer a measure to a goal, the higher will be points value.
 
-*Input parameters*:
+It returns a list of [PersonRank](#person_rank "") objects.
+
+*Path parameters*:
 - **username**: The username of the user that wants to retrieve the grade. The ranking will be built around this user.
-- **bot**: A boolean parameter that specifies if the caller wants the textual ranking (bot readable) or the complete ranking with lots of details regarding each single user.
+
 
 ***
+
+- GET /ranking/bot/{username}:
+
+As in the request above, returns the rank of the user by building a ranking with the closest positions of the current user, but it provides just a lightweight text message which can be easily read by the bot application.
+
+This method return a [Rank](#rank "") object.
+
+*Path parameters*:
+- **username**: The username of the user that wants to retrieve the grade. The ranking will be built around this user.
+
 
 
 ### SentenceHandler (/sentence path)
@@ -479,6 +491,65 @@ This object contains a list of [FoodType](#foodtype "") objects and it is define
       <xs:element name="category" type="xs:string" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
+</xs:schema>
+
+```
+***
+
+- <a name="person_rank"></a> **PersonRank**
+
+This object.... TODO
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
+
+  <xs:element name="personRank" type="personRank"/>
+  <xs:element name="personRanks" type="personRanks"/>
+
+  <xs:complexType name="personRank">
+    <xs:sequence>
+      <xs:element name="firstname" type="xs:string" minOccurs="0"/>
+      <xs:element name="idPerson" type="xs:long"/>
+      <xs:element name="lastname" type="xs:string" minOccurs="0"/>
+      <xs:element name="points" type="xs:double" minOccurs="0"/>
+      <xs:element name="sex" type="xs:string" minOccurs="0"/>
+      <xs:element name="steps" type="xs:double" minOccurs="0"/>
+      <xs:element name="telegramUsername" type="xs:string" minOccurs="0"/>
+      <xs:element name="telegramUsernameAvailable" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="telegramUsernameVisible" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="username" type="xs:string" minOccurs="0"/>
+      <xs:element name="weight" type="xs:double" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="personRanks">
+    <xs:sequence>
+      <xs:element name="personRank" type="personRank" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
+***
+
+- <a name="rank"></a> **Rank**
+
+This ... TODO
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
+
+  <xs:element name="rank" type="rank"/>
+
+  <xs:complexType name="rank">
+    <xs:sequence>
+      <xs:element name="compactRanking" type="xs:string" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
 </xs:schema>
 
 ```
