@@ -558,7 +558,7 @@ This object represent the ranking position related to a user and contains:
 
 This ... TODO
 
-This object is defined by the following XML schema:
+This object contains just a string with some compact information about the closest ranking positions near a user, and it is defined by the following XML schema:
 
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
@@ -675,7 +675,16 @@ The *Recipe* object is defined by the following XML schema:
 
 - <a name="dedicated_sentence"></a> **DedicatedSentence**
 
-TODO
+This object represent a sentence which can be dedicated to other users in the system and contains:
+
+- the id of the dedicated sentence;
+- the id of the user that sends the sentence;
+- the id of the user that receives the sentence;
+- the username of the user that sends the sentence;
+- the username of the user that receives the sentence;
+- the id of the sentence being sent;
+- the text of the sentence being sent;
+- the insertion time of the specific moment in which user one dedicates a sentence to user two;
 
 This object is defined by the following XML schema:
 
