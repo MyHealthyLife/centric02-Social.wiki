@@ -4,6 +4,8 @@ This is the second centric service for MyHealthyLife application. As for the cen
 
 The main path that forms all the requests described in this document refer at the following link: [https://centric02-social.herokuapp.com/](https://centric02-social.herokuapp.com/).
 
+The WADL file can be found at: [http://centric02-social.herokuapp.com/application.wadl](http://centric02-social.herokuapp.com/application.wadl "")
+
 ## API documentation:
 
 The requests provided by the centric 2 service are divided in the following main handlers:
@@ -174,21 +176,23 @@ No input parameters are required
 - GET /recipe?maxCal:
 Retrieves all the recipes in the database of service04 that have a maximum amount of calories specified by the user in the input parameters
 
-*Input parameters*:
+It returns a [RecipeList](#recipe_list "") object which contains a list of [Recipe](#recipe "").
+
+*Query parameters*:
 - **maxCal**: The maximum amount of calories a recipe needs to have
 
 ***
 
 - GET /recipe/id/{recipeId}:
-Retrieves a recipe memorized in this service. The retrieved recipe is the one identified by 'recipeId' parameter
+Retrieves a recipe memorized in this service. The retrieved recipe is the one identified by 'recipeId' parameter.
 
-*Input parameters*:
+*Path parameters*:
 - **recipeId**: The identifier of the recipe the user wants to retrieve
 
 ***
 
 - GET /recipe/name/{recipeName}:
-Retrieves a recipe memorized in this service. It performs a search in the local database in order to retrieve all the recipes with a similar name.
+Retrieves a [Recipe](#recipe "") memorized in this service. It performs a search in the local database in order to retrieve all the recipes with a similar name.
 
 *Input parameters*:
 - **recipeName**: The name of the recipe the user wants to search for
@@ -198,23 +202,23 @@ Retrieves a recipe memorized in this service. It performs a search in the local 
 - POST /recipe:
 Saves a recipe the user placed in the body of the request. The recipe will be saved in the local database. Once the recipe is saved it will be also returned to the caller.
 
-*Input parameters*:
-- **Recipe object**: The recipe object the user wants to save
+*Body of the request*:
+- **Recipe object**: The [Recipe](#recipe "") object the user wants to save
 
 ***
 
 - PUT /recipe:
 Updates an existing recipe already present in the database. The recipe with the updated values is provided by the user and needs to be placed in the body of the request. The recipe will be updated in the local database. Once the recipe is saved it will be also returned to the caller.
 
-*Input parameters*:
-- **Recipe object**: The recipe object the user wants to update (containing the updated parameters)
+*Body of the request*:
+- **Recipe object**: The [Recipe](#recipe "") object the user wants to update (containing the updated parameters)
 
 ***
 
 - DELETE /recipe/{recipeId}:
 Delete an existing recipe already present in the database. The user needs to specify the identifier of the recipe in the path parameters. Once the recipe is saved it will be also returned to the caller.
 
-*Input parameters*:
+*Path parameters*:
 - **recipeId**: The identifier of the recipe the user wants to delete
 
 ***
@@ -222,7 +226,9 @@ Delete an existing recipe already present in the database. The user needs to spe
 - GET /recipe/suggested/{username}:
 Gets suggested recipes for the user. The suggested recipes are retrieved by analysing the measures of the user. If the user, for instance, needs to loose weight the system will set a maximum amount of calories for a recipe and will perform a search using that parameter to filter the results.
 
-*Input parameters*:
+It returns a [RecipeList](#recipe_list "") object which contains a list of [Recipe](#recipe ""). 
+
+*Path parameters*:
 - **username**: The username of the user that wants the suggested recipes.
 
 ***
@@ -547,6 +553,103 @@ This object is defined by the following XML schema:
   <xs:complexType name="rank">
     <xs:sequence>
       <xs:element name="compactRanking" type="xs:string" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
+***
+
+- <a name="recipe_list"></a> **RecipeList**
+
+This object contains a list of [Recipe](#recipe "") objects and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
+
+  <xs:element name="recipe" type="recipe"/>
+  <xs:element name="recipes" type="recipeList"/>
+
+  <xs:complexType name="recipe">
+    <xs:sequence>
+      <xs:element name="calories" type="xs:long"/>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+      <xs:element name="ingredients" type="food" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="recipeId" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="recipeList">
+    <xs:sequence>
+      <xs:element name="recipes" type="recipe" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="food" type="food"/>
+  <xs:element name="foodType" type="foodType"/>
+  <xs:complexType name="food">
+    <xs:sequence>
+      <xs:element name="idFood" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="calories" type="xs:int" minOccurs="0"/>
+      <xs:element name="foodType" type="foodType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
+***
+
+- <a name="recipe"></a> **Recipe**
+
+This object represent a recipe and contains:
+
+- the id of the recipe;
+- the name of the recipe;
+- the amount of calories;
+- the description
+- the list of [Food](#food "") object which represent the ingredients of the recipe;
+
+The *Recipe* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
+
+  <xs:element name="recipe" type="recipe"/>
+
+  <xs:complexType name="recipe">
+    <xs:sequence>
+      <xs:element name="calories" type="xs:long"/>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+      <xs:element name="ingredients" type="food" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="recipeId" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="food" type="food"/>
+  <xs:element name="foodType" type="foodType"/>
+  <xs:complexType name="food">
+    <xs:sequence>
+      <xs:element name="idFood" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="calories" type="xs:int" minOccurs="0"/>
+      <xs:element name="foodType" type="foodType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="foodType">
+    <xs:sequence>
+      <xs:element name="idFoodType" type="xs:long" minOccurs="0"/>
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
     </xs:sequence>
   </xs:complexType>
 
