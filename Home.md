@@ -508,7 +508,18 @@ This object contains a list of [FoodType](#foodtype "") objects and it is define
 
 - <a name="person_rank"></a> **PersonRank**
 
-This object.... TODO
+This object represent the ranking position related to a user and contains:
+
+- the id of the user;
+- the username of the user;
+- the firstname of the user;
+- the lastname of the user;
+- the sex of the user (either M or F);
+- the most recent steps measure of the user;
+- the most recent weight measure of the user;
+- the points assigned to the user (calculated by some business logic in the server which uses weight and steps measure to compute the ranking);
+- the telegram username related to the user;
+- the availability of the telegram username (it can be hidden);
 
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://soap.optimalparamters.myhealtylife/" xmlns:ns1="http://soap.nutritionservice.myhealthylife/" version="1.0">
