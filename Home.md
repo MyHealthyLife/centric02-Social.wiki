@@ -556,8 +556,6 @@ This object represent the ranking position related to a user and contains:
 
 - <a name="rank"></a> **Rank**
 
-This ... TODO
-
 This object contains just a string with some compact information about the closest ranking positions near a user, and it is defined by the following XML schema:
 
 ```xml
@@ -713,7 +711,19 @@ This object is defined by the following XML schema:
 
 - <a name="sentence"></a> **Sentence**
 
-TODO
+This object represent a sentence related to service 2 native objects:
+
+- the id of the sentence;
+- the text of the sentence;
+- the URL of the image related to that sentence;
+- the SentenceType object which describes the type;
+
+The SentenceType object contains:
+
+- the id of the type;
+- the name of the type;
+- the motive (or trend) of the type (can be either TRUE if the trend is positive or FALSE otherwise);
+- the boolean value describing if the type is private or not;
 
 This object is defined by the following XML schema:
 
